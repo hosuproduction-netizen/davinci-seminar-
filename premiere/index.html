@@ -14,7 +14,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");}
 .page{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;min-height:100vh;}
 .left{background:var(--surface);padding:60px 56px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;}
-.left-bg{position:absolute;inset:0;z-index:0;background-image:url('https://images.blackmagicdesign.com/images/products/davinciresolve/overview/onesolution/carousel/edit.jpg?_v=1776043037');background-size:180%;background-repeat:no-repeat;background-position:50% 0%;opacity:0.85;}
+.left-bg{position:absolute;inset:0;z-index:0;background-image:url('https://images.blackmagicdesign.com/images/products/davinciresolve/overview/onesolution/carousel/edit.jpg?_v=1776043037');background-size:180%;background-repeat:no-repeat;background-position:50% 0%;opacity:0.24;}
 .left-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,14,22,0) 0%,rgba(10,14,22,0.5) 50%,rgba(10,14,22,0.95) 80%,rgba(10,14,22,1) 100%);}
 .left>*:not(.left-bg):not(.deco-ring){position:relative;z-index:1;}
 .left-inner{display:flex;flex-direction:column;gap:0;}
@@ -150,66 +150,91 @@ select option{background:#1c1c1f;}
 @keyframes spin{to{transform:rotate(360deg);}}
 @media(max-width:820px){.page{grid-template-columns:1fr;}.left{position:relative;height:auto;padding:40px 24px;overflow:visible;}.left-desc{display:none;}.left-footer{display:none;}.left-title{font-size:13vw;line-height:.88;}.left-title-models{font-size:13vw;}.left-eyebrow{font-size:5vw;}.deco-ring{display:none;}.right{padding:40px 24px;overflow:visible;height:auto;}.field-row{grid-template-columns:1fr;gap:0;}.field-row .field:first-child{margin-bottom:20px;}}
 @media(max-width:480px){.left{padding:24px 20px;}.right{padding:32px 20px;}.consent-options{grid-template-columns:1fr !important;}}
-
-
-.course-levels{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}.course-levels .course-level{margin:0;}
-.curriculum-card{padding:28px;border:1px solid var(--border-focus);border-radius:12px;background:var(--surface2);margin:0 0 36px;}
-.curriculum-card h2{font-size:23px;line-height:1.6;margin:0 0 18px;word-break:keep-all;}.curriculum-copy{font-size:16px;line-height:2;overflow-wrap:anywhere;}
-.registration-feedback{padding:16px 18px;border:1px solid #fb9288;background:#321a19;border-radius:8px;color:#ffe1dd;line-height:1.8;font-size:15px;margin-bottom:18px;overflow-wrap:anywhere;}
-.registration-field-error{color:#ffb2aa;font-size:14px;line-height:1.7;margin-top:8px;}
-[aria-invalid="true"]{outline:2px solid #fb9288!important;outline-offset:3px;scroll-margin:100px 0;}
-#registration-progress{font-size:14px;line-height:1.8;color:#e9d4a3;margin:12px 0;}
-@media(max-width:480px){.curriculum-card{padding:20px;}.curriculum-card h2{font-size:20px;}input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{font-size:max(16px,14px);}}
-
-
-.course-overview{margin:24px 0 0;}
-.course-overview .course-levels{margin:0;}
-.course-overview .course-audience{margin-top:18px;}
-.course-audience.is-empty{display:none;}
-.studio-edit .course-audience.is-empty{display:block;border:1px dashed #64748b;border-radius:8px;padding:14px;}
-.unified-guidance{margin-top:28px;}
-.guidance-preparation{scroll-margin-top:24px;}
-.guidance-preparation h3{font-size:18px;line-height:1.7;color:#fff;margin:0 0 12px;word-break:keep-all;}
-.unified-guidance .guidance-preparation+.notice{padding-top:20px;margin-top:20px;border-top:1px solid rgba(255,255,255,.2);}
-.unified-guidance .preparation-copy{color:#fff;}
-.unified-guidance .notice-item{line-height:1.8;}
-
-/* Read in one continuous document on desktop and mobile. */
+/* ===== 한 화면으로 이어 읽는 레이아웃 (모바일 우선) ===== */
 .page{display:block;min-height:100vh;max-width:1040px;margin:0 auto;width:100%;}
-.left{position:relative;top:auto;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--border);padding:56px 64px 36px;}
-.left-bg{background-size:cover;background-position:center top;max-height:680px;opacity:0.24;}
+.left{position:relative;top:auto;height:auto;overflow:visible;border-right:0;border-bottom:1px solid var(--border);padding:56px 64px 36px;justify-content:flex-start;}
+.left-bg{background-size:cover;max-height:680px;}
 .left-bg::after{background:linear-gradient(180deg,rgba(12,12,13,.25),#141416 96%);}
 .left-inner{min-width:0;}
 .left-tag{letter-spacing:.3px;line-height:1.6;margin-bottom:16px;flex-wrap:wrap;}
-.left-eyebrow{color:#c2c1bf;margin-bottom:10px;font-size:18px;}
+.left-eyebrow{margin-bottom:10px;}
 .left-title{font-family:'Noto Sans KR',sans-serif;font-size:clamp(32px,5.3vw,72px);line-height:1.2;letter-spacing:-2px;word-break:keep-all;overflow-wrap:anywhere;}
 .left-title-models{font-size:inherit;line-height:inherit;letter-spacing:-1px;}
-.left-title .sub{margin-top:14px;line-height:1.6;}
-.left-desc{display:block;max-width:none;line-height:1.9;font-weight:400;margin:24px 0 32px;font-size:16px;word-break:keep-all;overflow-wrap:anywhere;}
-.course-level{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;margin-bottom:24px;font-size:13px;color:#f5f4f2;border:1px solid var(--accent);border-radius:100px;padding:9px 16px;background:var(--bg);}
-.course-level strong{color:var(--accent);font-size:16px;}
-.course-audience{margin-top:26px;border-left:3px solid var(--accent);padding:4px 0 4px 18px;}
-.course-audience>span{font-size:13px;color:#c0bfbd;}.course-audience p{font-size:19px;font-weight:700;line-height:1.65;margin-top:6px;word-break:keep-all;overflow-wrap:anywhere;}
-.reading-kicker{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--accent);margin-bottom:12px;}
-.notice-top{margin:28px 0 24px;padding:24px;border:2px solid var(--accent);border-radius:12px;background:#211d16;scroll-margin-top:24px;}
-.notice-top h2{font-size:22px;line-height:1.6;margin:0 0 16px;color:#fff;word-break:keep-all;}
-.notice-top .notice{padding:0;margin:0;border:0;background:none;gap:14px;}
-.notice-top .notice-item{font-size:16px;line-height:1.9;color:#fff;word-break:keep-all;overflow-wrap:anywhere;}
-.notice-top .notice-dot{width:7px;height:7px;margin-top:11px;}
-@media(max-width:480px){.notice-top{padding:20px;}.notice-top h2{font-size:20px;}}
-.preparation-card{padding:28px;border:2px solid var(--accent);border-radius:12px;background:#201b13;margin:4px 0 36px;scroll-margin-top:24px;}
-.preparation-card h2{font-size:23px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.5px;margin:0 0 16px;color:#fff;}
-.preparation-copy{font-size:16px;color:#f0e9df;line-height:1.95;overflow-wrap:anywhere;}
-.details-heading{margin:4px 0 12px;}.meta-row{justify-content:flex-start;gap:24px;padding:18px 0;}.meta-row-label{width:76px;letter-spacing:0;color:#c0bfbd;}.meta-row-value{text-align:left;min-width:0;overflow-wrap:anywhere;line-height:1.7;}.meta-row-value small{color:#b9b8b5;line-height:1.7;}
-.left-footer{display:block;margin-top:28px;color:#b9b8b5;}.deco-ring{display:none;}
+.left-title-sub{font-size:17px;color:#f39200;line-height:1.7;margin-top:10px;word-break:keep-all;}
+.left-desc{display:block;max-width:none;line-height:1.9;font-weight:400;margin:24px 0 8px;word-break:keep-all;overflow-wrap:anywhere;}
+.left .meta-list{margin-top:28px;}
+.meta-row{justify-content:flex-start;gap:24px;padding:18px 0;}
+.meta-row-label{width:76px;letter-spacing:0;}
+.meta-row-value{text-align:left;min-width:0;overflow-wrap:anywhere;line-height:1.7;}
 .right{padding:40px 64px 64px;height:auto;overflow:visible;max-width:none;}
-.form-header{margin-bottom:24px;}.form-header p{color:#d3d2cf;}
-.preparation-reminder{padding:16px 18px;border-left:3px solid var(--accent);background:var(--surface2);font-size:15px;line-height:1.8;margin-bottom:24px;}.preparation-reminder a{color:var(--accent);text-underline-offset:4px;}
-.notice-item{color:#dedbd6;line-height:1.8;}.benefit-sub,.agree-text{color:#bdbbb6;}.submit-note{color:#aaa8a3;}
+.form-header{margin-bottom:24px;}
+label{letter-spacing:0;text-transform:none;font-weight:500;}
+:root{--text3:#7a7873;}
 [hidden]{display:none!important;}
-@media(max-width:820px){.left{padding:36px 24px 28px;}.right{padding:32px 24px 48px;}.left-title{font-size:clamp(30px,7vw,56px);line-height:1.22;letter-spacing:-1px;}.left-title-models{font-size:inherit;}.left-eyebrow{font-size:16px;}.left-desc,.left-footer{display:block;}.field-row{grid-template-columns:1fr;gap:0;}}
-@media(max-width:480px){.left{padding:28px 20px;}.right{padding:28px 20px 40px;}.preparation-card{padding:20px;margin-bottom:28px;}.preparation-card h2{font-size:20px;}.course-audience p{font-size:17px;}.preparation-copy{font-size:15px;}.meta-row{gap:14px;}.meta-row-label{width:52px;}.time-options{grid-template-columns:1fr!important;}}
-
+.hero-rows{margin-top:22px;border-top:1px solid rgba(255,255,255,.12);}
+.hero-row{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);}
+.hero-row-k{min-width:44px;font-size:12px;color:#a9a7a3;letter-spacing:.5px;flex-shrink:0;}
+.hero-row-v{font-size:15px;font-weight:500;color:#fff;word-break:keep-all;}
+.hero-audience{font-size:19px;font-weight:700;line-height:1.6;margin-top:18px;color:#fff;word-break:keep-all;}
+.v2-section{margin-top:36px;}
+.v2-section-title{font-size:20px;font-weight:700;line-height:1.5;margin-bottom:14px;color:#fff;word-break:keep-all;}
+.fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fit-grid.single{grid-template-columns:1fr;}
+.fit-card{border-radius:3px;padding:18px;border:1px solid var(--border);background:var(--surface2);}
+.fit-card.yes{border-color:rgba(243,146,0,.5);}
+.fit-card h3{font-size:16px;margin-bottom:12px;}
+.fit-card.yes h3{color:var(--accent);}
+.fit-card.no h3{color:#c9c7c3;}
+.fit-card ul{list-style:none;display:grid;gap:10px;}
+.fit-card li{font-size:15px;line-height:1.6;padding-left:24px;position:relative;word-break:keep-all;color:#f0eeea;}
+.fit-card.yes li::before{content:'✓';position:absolute;left:0;color:var(--accent);font-weight:700;}
+.fit-card.no li{color:#bdbbb6;}
+.fit-card.no li::before{content:'✕';position:absolute;left:0;color:#8a8884;}
+.fit-foot{margin-top:12px;font-size:13px;color:#a9a7a3;line-height:1.6;word-break:keep-all;}
+.outcome-list{list-style:none;counter-reset:o;display:grid;gap:8px;}
+.outcome-list li{counter-increment:o;display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border:1px solid var(--border);border-radius:3px;padding:14px 16px;font-size:15px;line-height:1.6;word-break:keep-all;color:#f0eeea;}
+.outcome-list li::before{content:counter(o,decimal-leading-zero);font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:var(--accent);min-width:26px;flex-shrink:0;}
+.outcome-tag{display:inline-block;margin-left:6px;font-size:11px;font-weight:500;color:var(--accent);border:1px solid rgba(243,146,0,.3);background:rgba(243,146,0,.06);border-radius:2px;padding:1px 6px;vertical-align:1px;}
+.notice-top{margin-top:36px;padding:24px;border:2px solid var(--accent);border-radius:3px;background:#211d16;scroll-margin-top:24px;}
+.notice-top h2{font-size:22px;line-height:1.6;margin:0 0 16px;color:#ffba24;word-break:keep-all;}
+.notice-top .notice{padding:0;margin:0;border:0;background:none;gap:14px;}
+.notice-top .notice-item{line-height:1.8;word-break:keep-all;overflow-wrap:anywhere;}
+.notice-top .notice-dot{width:7px;height:7px;margin-top:11px;}
+.selection-callout{padding:14px 16px;border-radius:3px;background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.4);color:#f5d27a;font-size:15px;line-height:1.7;margin-bottom:20px;word-break:keep-all;}
+.selection-callout::first-line{font-weight:700;color:#ffe29a;}
+.preparation-reminder{padding:16px 18px;border-left:3px solid var(--accent);background:var(--surface2);font-size:15px;line-height:1.8;margin-bottom:24px;}
+.preparation-reminder a{color:var(--accent);text-underline-offset:4px;}
+.level-hint,.inapp-hint{display:none;margin-top:10px;padding:12px 14px;border-radius:3px;background:rgba(245,196,81,.08);border:1px solid rgba(245,196,81,.4);color:#f5d27a;font-size:14px;line-height:1.7;word-break:keep-all;}
+.inapp-hint{margin:0 0 20px;}
+.level-hint.show,.inapp-hint.show{display:block;}
+.registration-feedback{padding:16px 18px;border:1px solid #fb9288;background:#321a19;border-radius:3px;color:#ffe1dd;line-height:1.8;font-size:15px;margin-bottom:18px;overflow-wrap:anywhere;}
+.registration-field-error{color:#ffb2aa;font-size:14px;line-height:1.7;margin-top:8px;}
+[aria-invalid="true"]{outline:2px solid #fb9288!important;outline-offset:3px;scroll-margin:100px 0;}
+#registration-progress{font-size:14px;line-height:1.8;color:#e9d4a3;margin:12px 0;}
+.seminar-kakao-contact{margin-top:32px;border-radius:3px;}
+.seminar-kakao-button{border-radius:3px;}
+.page-footer [data-se-text="ui.footerBrand"] br:first-child{display:none;}
+.page-footer{display:block;margin-top:24px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;line-height:1.8;}
+.mobile-cta{display:none;}
+@media(max-width:820px){
+  .left{padding:36px 24px 28px;}.right{padding:32px 24px 48px;}
+  .left-title{font-size:clamp(34px,10vw,52px);line-height:1.22;letter-spacing:-1px;}
+  .left-desc,.left-footer{display:block;}
+  .fit-grid{grid-template-columns:1fr;}
+  .hero-audience{font-size:18px;}
+  .v2-section,.notice-top{margin-top:32px;}
+  .notice-top{padding:20px;}
+  .mobile-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(12,12,13,.98) 72%,rgba(12,12,13,0));transition:transform .2s,opacity .2s;}
+  .mobile-cta a{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:3px;background:var(--accent);color:#0c0c0d;font-weight:700;font-size:16px;text-decoration:none;-webkit-tap-highlight-color:transparent;}
+  .mobile-cta.hide{transform:translateY(110%);opacity:0;pointer-events:none;}
+  body.has-cta{padding-bottom:88px;}
+}
+@media(max-width:480px){
+  .left{padding:28px 20px;}.right{padding:28px 20px 40px;}
+  .meta-row{gap:14px;}.meta-row-label{width:52px;}
+  .time-options{grid-template-columns:1fr!important;}
+  input[type=text],input[type=tel],input[type=email],input[type=number],select,textarea{font-size:16px;}
+}
 </style>
 </head>
 <body>
@@ -222,32 +247,16 @@ select option{background:#1c1c1f;}
       <div class="left-eyebrow"><span data-se-text="eyebrow" style="">Blackmagic Design</span></div>
       <h1 class="left-title">
         <span data-se-text="titleMain" style="">DaVinci<br>Resolve 21.1<br>편집·컬러 교육</span> <span class="left-title-models"><span data-se-text="titleModels" style=""></span></span>
-        <span class="sub"><span data-se-text="titleSub" style=""> 영상 편집 교육을 진행하고 계신 강사 및 교육기관 관계자분들께는 참가자 선정 시 우선순위가 부여될 수 있습니다.</span></span>
       </h1>
-      <div class="course-overview" hidden>
-      <div class="course-levels" hidden>
-        
-        
-      </div>
-      <div class="course-audience is-empty" hidden><span>수업 추천 대상</span><p><span data-se-text="courseAudience" style=""></span></p></div>
-      </div>
-      <section id="important-notices" class="notice-top unified-guidance" aria-label="안내사항과 사전 준비"><h2><span data-se-text="ui.noticeHeading" style="color:#ffba24">신청 전 꼭 확인해 주세요</span></h2>
-      <div id="preparation" class="guidance-preparation"><h3><span data-se-text="preparationTitle" style="">수업내용 안내 및 준비물</span></h3><div class="preparation-copy"><span data-se-text="preparationText" style="font-size:17px;font-weight:400">본 교육은 다빈치 리졸브를 처음 접하시는 분들을 대상으로 구성된 입문 과정 입니다.<br><br>편집 &amp; 컬러페이지의 기본적인 기능과 사용 방법을 중심으로 진행되므로, 다빈치 리졸브 사용 경험이 있으신 분들께는 <br>교육 내용이 다소 기초적으로 느껴질 수 있습니다. 교육 신청에 참고 부탁드립니다.</span></div></div>
-      <div class="notice"><div class="notice-item"><div class="notice-dot"></div><span data-se-text="notice.0" style="color:#ffffff">실습을 위해 DaVinci Resolve 21.1을 미리 설치해 주세요.</span></div><div class="notice-item"><div class="notice-dot"></div><span data-se-text="notice.1" style="color:#ffffff">개인 노트북과 이어폰을 지참해 주세요. </span></div><div class="notice-item"><div class="notice-dot"></div><span data-se-text="notice.2" style="color:#ffffff">다빈치 리졸브 Studio 버전이 없으신 경우, <br>무료 버전을 설치하셔도 참여하실 수 있습니다.</span></div><div class="notice-item"><div class="notice-dot"></div><span data-se-text="notice.3" style="color:#ffffff">당일 취소·노쇼 시 향후 세미나 참여에 제한이 있을 수 있습니다.</span></div><div class="notice-item"><div class="notice-dot"></div><span data-se-text="notice.4" style="color:#ffffff;font-weight:400">예약 취소가 필요하신 경우, '예약 취소' 버튼을 눌러 간편하게 진행해 주세요.</span></div><div class="notice-item"><div class="notice-dot"></div><span data-se-text="notice.5" style="color:#ffffff">점심은 제공되지 않습니다.</span></div></div>
-    </section>
-      <p class="left-desc"><span data-se-text="desc" style="font-size:14px;font-weight:400;display:block;text-align:left"></span></p>
+      <div class="hero-rows"><div class="hero-row"><span class="hero-row-k"><span data-se-text="hero.h1.label" style="">대상</span></span><span class="hero-row-v"><span data-se-text="hero.h1.value" style="">프리미어 경력자 · 다빈치 입문</span></span></div><div class="hero-row"><span class="hero-row-k"><span data-se-text="hero.h2.label" style="">구성</span></span><span class="hero-row-v"><span data-se-text="hero.h2.value" style="">편집 중심 · 컬러 기초</span></span></div></div>
+      <p class="hero-audience"><span data-se-text="courseAudience" style="">프리미어 프로 사용자를 위한 다빈치 리졸브 입문 과정입니다.</span></p>
+      <p class="left-title-sub"><span data-se-text="titleSub" style="color:#c9c7c3;font-size:14px"> 영상 편집 교육을 진행하고 계신 강사 및 교육기관 관계자분들께는 참가자 선정 시 우선순위가 부여될 수 있습니다.</span></p>
       
-      <div class="reading-kicker details-heading">행사 일정 · 장소</div>
-      <div class="meta-list"><div class="meta-row"><span class="meta-row-label"><span data-se-text="meta.1.label" style="color:#f5f4f2;font-size:14px">일시</span></span><span class="meta-row-value"><span data-se-text="meta.1.main" style="">2026년 10월 23일 (금)</span></span></div><div class="meta-row"><span class="meta-row-label"><span data-se-text="meta.2.label" style="color:#f5f4f2;font-size:14px">시간</span></span><span class="meta-row-value"><span data-se-text="meta.2.main" style="">오전 11:00 — 오후 17:00</span><small><span data-se-text="meta.2.small.0" style="color:#f5f4f2;font-size:15px">총 6시간 (점심시간 1시간 포함)</span></small></span></div><div class="meta-row"><span class="meta-row-label"><span data-se-text="meta.3.label" style="color:#ffffff;font-size:14px">장소</span></span><span class="meta-row-value"><span data-se-text="meta.3.main" style="color:#f39200;font-size:16px">하이픽셀플러스 세미나실</span><small><span data-se-text="meta.3.small.0" style="color:#f39200;font-size:15px;font-weight:700">경기도 안양시 동안구 벌말로 126 평촌 오비즈타워 3층 302호</span></small><small><span data-se-text="meta.3.small.1" style="color:#ffffff;font-size:15px">🚗 오비즈타워 빌딩 주차 3층 가능</span></small></span></div><div class="meta-row"><span class="meta-row-label"><span data-se-text="meta.standard-equipment.label" style="">시연 장비</span></span><span class="meta-row-value"><span data-se-text="meta.standard-equipment.main" style="">미정</span></span></div><div class="meta-row"><span class="meta-row-label"><span data-se-text="meta.4.label" style="color:#ffffff;font-size:14px">참가비</span></span><span class="meta-row-value accent"><span data-se-text="meta.4.main" style="">무료</span></span></div><div class="meta-row"><span class="meta-row-label"><span data-se-text="meta.5.label" style="color:#ffffff;font-size:14px">정원</span></span><span class="meta-row-value"><span data-se-text="meta.5.main" style="">12명 한정</span></span></div></div>
-      <aside class="seminar-kakao-contact" aria-label="세미나 문의">
-        <p><span data-se-text="kakaoContactText" style="">세미나에 대해 궁금한 점이 있으시다면 카카오톡 플러스친구로 문의해 주세요.</span></p>
-        <a class="seminar-kakao-button" href="http://pf.kakao.com/_wuWAn/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡으로 문의하기 (새 창)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.8 5.27 4.52 6.71L5.5 21l4.18-2.21c.75.14 1.53.21 2.32.21 5.52 0 10-3.58 10-8S17.52 3 12 3Z"/></svg>
-          <span data-se-text="kakaoContactLabel" style="">카카오톡으로 문의하기</span><span aria-hidden="true">↗</span>
-        </a>
-      </aside>
+      <div class="meta-list"><div class="meta-row"><span class="meta-row-label"><span data-se-text="meta.1.label" style="color:#f5f4f2;font-size:14px">일시</span></span><span class="meta-row-value"><span data-se-text="meta.1.main" style="">2026년 10월 23일 (금)</span></span></div><div class="meta-row"><span class="meta-row-label"><span data-se-text="meta.2.label" style="color:#f5f4f2;font-size:14px">시간</span></span><span class="meta-row-value"><span data-se-text="meta.2.main" style="">오전 11:00 — 오후 17:00</span><small><span data-se-text="meta.2.small.0" style="color:#f5f4f2;font-size:15px">총 6시간 (점심시간 1시간 포함)</span></small></span></div><div class="meta-row"><span class="meta-row-label"><span data-se-text="meta.3.label" style="color:#ffffff;font-size:14px">장소</span></span><span class="meta-row-value"><span data-se-text="meta.3.main" style="color:#f39200;font-size:16px">하이픽셀플러스 세미나실</span><small><span data-se-text="meta.3.small.0" style="color:#f39200;font-size:15px;font-weight:700">경기도 안양시 동안구 벌말로 126 평촌 오비즈타워 3층 302호</span></small><small><span data-se-text="meta.3.small.1" style="color:#ffffff;font-size:15px">🚗 오비즈타워 빌딩 주차 3층 가능</span></small></span></div><div class="meta-row"><span class="meta-row-label"><span data-se-text="meta.4.label" style="color:#ffffff;font-size:14px">참가비</span></span><span class="meta-row-value accent"><span data-se-text="meta.4.main" style="">무료</span></span></div><div class="meta-row"><span class="meta-row-label"><span data-se-text="meta.5.label" style="color:#ffffff;font-size:14px">정원</span></span><span class="meta-row-value"><span data-se-text="meta.5.main" style="">12명 한정</span></span></div></div>
+      <section class="v2-section" aria-label="수강 대상"><h2 class="v2-section-title"><span data-se-text="fitHeading" style="">수강 대상</span></h2><div class="fit-grid"><div class="fit-card yes"><h3><span data-se-text="fitYesTitle" style="">추천 대상</span></h3><ul><li><span data-se-text="fityes.y1.text" style="">프리미어 프로 편집 경험이 있고, 다빈치 리졸브는 처음 사용하시는 분</span></li><li><span data-se-text="fityes.y2.text" style="">다빈치 리졸브를 설치했지만 아직 활용하지 못하고 계신 분</span></li><li><span data-se-text="fityes.y3.text" style="">편집 프로그램 전환을 검토 중이신 분</span></li></ul></div><div class="fit-card no"><h3><span data-se-text="fitNoTitle" style="">내용이 기초적일 수 있는 분</span></h3><ul><li><span data-se-text="fitno.n1.text" style="">다빈치 리졸브로 실무 편집을 하고 계신 분</span></li><li><span data-se-text="fitno.n2.text" style="">컬러 페이지의 노드, 파워 윈도우, 퀄리파이어를 사용해 보신 분</span></li></ul><p class="fit-foot"><span data-se-text="fitNote" style="">신청서에 해당 경험을 선택해 주시면 심화 과정 개설 시 우선 안내해 드립니다.</span></p></div></div></section>
+      <section class="v2-section" aria-label="교육 내용"><h2 class="v2-section-title"><span data-se-text="outcomesTitle" style="">교육 내용</span></h2><ol class="outcome-list"><li><span><span data-se-text="outcome.o1.text" style="">프리미어 프로 단축키 설정으로 다빈치 리졸브 컷 편집</span></span></li><li><span><span data-se-text="outcome.o2.text" style="">트림 편집 및 QWERT 단축키 활용</span></span></li><li><span><span data-se-text="outcome.o3.text" style="">타이틀·그래픽 삽입, 음악에 맞춘 편집</span></span></li><li><span><span data-se-text="outcome.o4.text" style="">쇼츠(9:16) 제작 및 유튜브용 내보내기</span></span></li><li><span><span data-se-text="outcome.o5.text" style="">컬러 페이지 기본 보정</span><span class="outcome-tag"><span data-se-text="outcome.o5.tag" style="">기초</span></span></span></li><li><span><span data-se-text="outcome.o6.text" style="">다빈치 리졸브 21 AI 기능 소개</span><span class="outcome-tag"><span data-se-text="outcome.o6.tag" style="">시연</span></span></span></li><li><span><span data-se-text="outcome.o7.text" style="">AI(Claude) 연동을 통한 리졸브 반복 작업 자동화</span><span class="outcome-tag"><span data-se-text="outcome.o7.tag" style="">시연</span></span></span></li></ol></section>
+      <section id="important-notices" class="notice-top" aria-label="신청 전 확인 사항"><h2><span data-se-text="ui.noticeHeading" style="color:#ffba24">신청 전 꼭 확인해 주세요</span></h2><div class="notice"><div class="notice-item"><div class="notice-dot"></div><span data-se-text="notice.0" style="color:#ffffff">DaVinci Resolve 21.1을 미리 설치해 주세요. Studio 버전이 없으신 경우 무료 버전으로 참여하실 수 있습니다.</span></div><div class="notice-item"><div class="notice-dot"></div><span data-se-text="notice.1" style="color:#ffffff">개인 노트북과 이어폰을 지참해 주세요.</span></div><div class="notice-item"><div class="notice-dot"></div><span data-se-text="notice.2" style="color:#ffffff">점심은 제공되지 않습니다. (점심시간 1시간 포함)</span></div><div class="notice-item"><div class="notice-dot"></div><span data-se-text="notice.3" style="color:#ffffff">당일 취소·노쇼 시 향후 세미나 참여가 제한될 수 있습니다. 취소는 하단 '신청 취소' 탭에서 가능합니다.</span></div></div></section>
     </div>
-    <div class="left-footer"><span data-se-text="ui.footerBrand" style=""><br>Blackmagic Design 공식 총판 · 하이픽셀플러스</span><br>문의: <span data-se-text="footerContact" style="">hipixelplus@naver.com / 031-450-3515</span></div>
   </div>
   <div class="right" id="registration">
     <div id="form-body">
@@ -269,7 +278,9 @@ select option{background:#1c1c1f;}
             <h2><span data-se-text="formTitle" style="">참가 신청하기</span></h2>
             <p><span data-se-text="formSubtitle" style="color:#ffffff;font-size:15px;font-weight:400">프리미어 프로 사용 경험이 있는 분들을 위한 세미나입니다.<br>아래 준비물과 사전 설치 안내를 꼭 확인해 주세요.</span></p>
           </div>
-          <div class="preparation-reminder">신청 전, 위의 <a href="#important-notices">안내사항·사전 준비</a>를 꼭 확인해 주세요.</div>
+          <div class="inapp-hint" id="inapp-hint" role="note"><span data-se-text="ui.inappHint" style="">카카오톡·인스타그램 앱 내 브라우저에서는 신청이 원활하지 않을 수 있습니다. 화면 상단 메뉴(⋯)에서 '다른 브라우저로 열기'를 선택해 주세요.</span></div>
+          <div class="selection-callout" role="note"><span data-se-text="selectionNotice" style="">신청만으로 참석이 확정되지 않습니다.<br>정원 12명으로, 신청 내용 검토 후 선정되신 분께 개별 연락드립니다.</span></div>
+          <div class="preparation-reminder">신청 전 상단 <a href="#important-notices">안내사항</a>을 확인해 주세요.</div>
           
           <div class="field-row">
             <div class="field"><label><span data-se-text="fixed.name.label" style="">이름</span> <span class="req">*</span></label><input type="text" id="f-name" data-se-placeholder="fixed.name.placeholder" style="" placeholder="홍길동" autocomplete="name"></div>
@@ -277,7 +288,7 @@ select option{background:#1c1c1f;}
           </div>
           <div class="field"><label><span data-se-text="fixed.email.label" style="">이메일</span> <span class="req">*</span></label><input type="email" id="f-email" data-se-placeholder="fixed.email.placeholder" style="" placeholder="이메일 주소" autocomplete="email"></div>
           <div class="field"><label><span data-se-text="fixed.company.label" style="">직장 또는 소속</span> <span class="req">*</span></label><input type="text" id="f-company" data-se-placeholder="fixed.company.placeholder" style="" placeholder="직장 또는 소속"></div>
-          <div class="field"><label><span data-se-text="custom.21.label" style="">프리미어 프로 레벨</span> <span class="req">*</span></label><select data-se-placeholder="custom.21.placeholder" style="" id="cf-21"><option value="" disabled selected>해당되는 숙련도 수준을 선택해주세요.</option><option value="중급 (다양한 기능 활용 가능)">중급 (다양한 기능 활용 가능)</option><option value="고급 (심화 기능 및 강의 가능)">고급 (심화 기능 및 강의 가능)</option></select></div><div class="field"><label><span data-se-text="custom.22.label" style="">다빈치 리졸브 레벨</span></label><select data-se-placeholder="custom.22.placeholder" style="" id="cf-22"><option value="" disabled selected>해당되는 숙련도 수준을 선택해주세요.</option><option value="전혀 없음">전혀 없음</option><option value="초급">초급</option></select></div><div class="field"><label><span data-se-text="custom.23.label" style="">강의 경력 (선택 · 강사 우대)</span></label><textarea data-se-placeholder="custom.23.placeholder" style="min-height:88px;resize:vertical;line-height:1.6;" id="cf-23" placeholder="예) 클래스101 프리미어 프로 강의 2년, 학원 출강 경험 등 간단히 적어주세요."></textarea></div><div class="field"><label><span data-se-text="custom.24.label" style="">수업 관련 궁금한 점 (필수)</span> <span class="req">*</span></label><textarea data-se-placeholder="custom.24.placeholder" style="min-height:88px;resize:vertical;line-height:1.6;" id="cf-24" placeholder="사전에 궁금하신 점이 있으시면 자유롭게 적어주세요."></textarea></div>
+          <div class="field"><label><span data-se-text="custom.21.label" style="">프리미어 프로 레벨</span> <span class="req">*</span></label><select data-se-placeholder="custom.21.placeholder" style="" id="cf-21"><option value="" disabled selected>해당되는 숙련도 수준을 선택해주세요.</option><option value="중급 (다양한 기능 활용 가능)">중급 (다양한 기능 활용 가능)</option><option value="고급 (심화 기능 및 강의 가능)">고급 (심화 기능 및 강의 가능)</option></select></div><div class="field"><label><span data-se-text="custom.22.label" style="">다빈치 리졸브 경험</span> <span class="req">*</span></label><select data-se-placeholder="custom.22.placeholder" style="" id="cf-22"><option value="" disabled selected>해당하는 항목을 선택해 주세요.</option><option value="처음 사용 (설치 전 또는 설치만 함)">처음 사용 (설치 전 또는 설치만 함)</option><option value="컷 편집 경험 있음">컷 편집 경험 있음</option><option value="컬러 노드·Fusion 사용 경험 있음">컬러 노드·Fusion 사용 경험 있음</option><option value="실무에서 사용 중">실무에서 사용 중</option></select><div class="level-hint" id="level-hint" role="status"><span data-se-text="levelHintText" style="">본 과정은 입문자 기준으로 진행되어 내용이 기초적일 수 있습니다. 신청은 가능하며, 심화 과정 개설 시 우선 안내해 드립니다.</span></div></div><div class="field"><label><span data-se-text="custom.23.label" style="">강의 경력 (선택 · 강사 우대)</span></label><textarea data-se-placeholder="custom.23.placeholder" style="min-height:88px;resize:vertical;line-height:1.6;" id="cf-23" placeholder="예) 클래스101 프리미어 프로 강의 2년, 학원 출강 경험 등 간단히 적어주세요."></textarea></div><div class="field"><label><span data-se-text="custom.24.label" style="">수업 관련 궁금한 점 (선택)</span></label><textarea data-se-placeholder="custom.24.placeholder" style="min-height:88px;resize:vertical;line-height:1.6;" id="cf-24" placeholder="궁금하신 점이 있으면 자유롭게 적어 주세요."></textarea></div>
           <div class="field">
             <label><span data-se-text="ui.sessionHeading" style="">참가 일시</span> <span class="req">*</span></label>
             <div class="time-options" style="grid-template-columns:1fr;"><div class="time-option"><input type="radio" name="session" id="session-1" value="10월 23일 (금) 11:00–17:00"><label for="session-1"><span class="time-label-title"><span data-se-text="session.1.label" style="">10월 23일 (금) </span></span><span class="time-label-sub"><span data-se-text="session.1.time" style="color:#ffffff;font-size:15px">오전 11:00 – 오후 17:00<br></span></span><span class="slot-avail-badge" id="slot-avail-1"></span></label></div></div>
@@ -433,39 +444,43 @@ select option{background:#1c1c1f;}
       <h3><span data-se-text="successTitle" style="">신청이 완료되었습니다</span></h3>
       <p><span data-se-text="successMsg" style="color:#f39200">신청해 주셔서 감사합니다.<br>10월 14일부터 입력하신 연락처로 <br>개별 안내드릴 예정입니다.</span></p>
     </div>
+    <aside class="seminar-kakao-contact" id="kakao-contact" aria-label="세미나 문의">
+      <p><span data-se-text="kakaoContactText" style="">세미나에 대해 궁금한 점이 있으시다면 카카오톡 플러스친구로 문의해 주세요.</span></p>
+      <a class="seminar-kakao-button" href="http://pf.kakao.com/_wuWAn/chat" target="_blank" rel="noopener noreferrer" aria-label="카카오톡으로 문의하기 (새 창)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.8 5.27 4.52 6.71L5.5 21l4.18-2.21c.75.14 1.53.21 2.32.21 5.52 0 10-3.58 10-8S17.52 3 12 3Z"/></svg>
+        <span data-se-text="kakaoContactLabel" style="">카카오톡으로 문의하기</span><span aria-hidden="true">↗</span>
+      </a>
+    </aside>
+    <div class="left-footer page-footer"><span data-se-text="ui.footerBrand" style=""><br>Blackmagic Design 공식 총판 · 하이픽셀플러스</span><br>문의: <span data-se-text="footerContact" style="">hipixelplus@naver.com / 031-450-3515</span></div>
   </div>
 </div>
+<div class="mobile-cta" id="mobile-cta"><a href="#registration"><span data-se-text="ui.stickyCta" style="">참가 신청하기</span> <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 <script>
 var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxUFVzIzNOsfFOM6wbZ2LeJgg7g87XltvKshyX7Iu6jBzcuJe5kZfJLRvoLkSXAQIuN/exec";
 var REGISTRATION_SHEET_ID="501786118";
 var registrationReady=null;
-function registrationTimed(promise,milliseconds,onTimeout){
-  return new Promise(function(resolve,reject){
-    var timer=setTimeout(function(){if(onTimeout)onTimeout();var error=new Error('연결 시간이 초과되었습니다.');error.name='TimeoutError';reject(error);},milliseconds);
-    Promise.resolve(promise).then(function(value){clearTimeout(timer);resolve(value);},function(error){clearTimeout(timer);reject(error);});
-  });
-}
-async function registrationFetch(url,options){
+var LEVEL_HINT={"id":"cf-22","values":["컬러 노드·Fusion 사용 경험 있음","실무에서 사용 중"]};
+// 응답이 25초 넘게 없으면 끊고 안내합니다.
+function timedFetch(url,options){
   var controller=typeof AbortController!=='undefined'?new AbortController():null;
   var opts=Object.assign({},options||{});if(controller)opts.signal=controller.signal;
-  return registrationTimed(fetch(url,opts),25000,function(){if(controller)controller.abort();});
+  var timer=setTimeout(function(){if(controller)controller.abort();},25000);
+  return fetch(url,opts).then(function(r){clearTimeout(timer);return r;},function(e){clearTimeout(timer);throw e;});
 }
-async function registrationJSON(response){
-  var data=await registrationTimed(response.json(),10000);
-  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('서버 응답을 확인하지 못했습니다.');
-  return data;
+// 접수 탭 검증을 한 번만 실행하고 결과를 재사용합니다. 참석 조회 화면은 페이지가 열릴 때 미리 호출합니다.
+function prepareRegistration(){
+  if(!REGISTRATION_SHEET_ID)return Promise.resolve();
+  if(!registrationReady)registrationReady=timedFetch(SCRIPT_URL+'?action=getSheetInfo&sheetId='+encodeURIComponent(REGISTRATION_SHEET_ID)).then(function(r){return r.json();}).then(function(info){
+    if(!info.ok||!(info.capabilities||[]).includes('registration-tabs-v1')||String(info.sheetId)!==REGISTRATION_SHEET_ID)throw new Error('접수 탭 연결을 확인하지 못했습니다. 행사 담당자에게 문의해주세요.');
+  }).catch(function(error){registrationReady=null;throw error;});
+  return registrationReady;
 }
-async function registrationRequest(action,payload){
-  if(!SCRIPT_URL){throw new Error('접수 연결 주소가 없습니다. 행사 담당자에게 문의해주세요.');}
+// skipPrepare: 응답 형식으로 직접 검증하는 조회(개인 링크)는 탭 검증을 기다리지 않습니다. 저장(payload)은 항상 검증 후 보냅니다.
+async function registrationRequest(action,payload,skipPrepare){
   var suffix=REGISTRATION_SHEET_ID?'&sheetId='+encodeURIComponent(REGISTRATION_SHEET_ID):'';
-  if(REGISTRATION_SHEET_ID){
-    if(!registrationReady)registrationReady=registrationFetch(SCRIPT_URL+'?action=getSheetInfo'+suffix).then(function(r){if(!r.ok)throw new Error('접수 탭 연결을 확인하지 못했습니다.');return registrationJSON(r);}).then(function(info){
-      if(!info.ok||!(info.capabilities||[]).includes('registration-tabs-v1')||String(info.sheetId)!==REGISTRATION_SHEET_ID)throw new Error('접수 탭 연결을 확인하지 못했습니다. 행사 담당자에게 문의해주세요.');
-    }).catch(function(error){registrationReady=null;throw error;});
-    await registrationReady;
-  }
-  if(payload)return registrationFetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},payload,{action:action,sheetId:REGISTRATION_SHEET_ID}))});
-  return registrationFetch(SCRIPT_URL+'?action='+action+suffix);
+  if(payload||!skipPrepare)await prepareRegistration();
+  if(payload)return timedFetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({},payload,{action:action,sheetId:REGISTRATION_SHEET_ID}))});
+  return timedFetch(SCRIPT_URL+'?action='+action+suffix);
 }
 var MAX_PER_SLOT=1000;
 var REGISTRATION_STATUS='open';
@@ -517,15 +532,17 @@ function openAttendanceMode(){
   var applyPanel=document.getElementById('apply-panel');if(applyPanel)applyPanel.classList.add('hide');
   var cancelPanel=document.getElementById('cancel-panel');if(cancelPanel)cancelPanel.classList.remove('show');
   var attendancePanel=document.getElementById('attendance-panel');if(attendancePanel)attendancePanel.classList.add('show');
+  // 이름·전화번호를 입력하는 동안 탭 검증을 끝내 둡니다. 실패하면 조회 버튼을 누를 때 다시 시도합니다.
+  prepareRegistration().catch(function(){});
   return resetAttendance();
 }
 var attendanceName='',attendancePhone='',attendanceRegistrationId='',attendanceToken='';
 var attendanceReservations=[],attendanceMode='manual',attendanceInfoConfirmed=false,attendanceSaving=false,attendanceEpoch=0;
-async function attendanceFetchData(action,payload){
+async function attendanceFetchData(action,payload,skipPrepare){
   var timer;
   try{
     return await Promise.race([
-      registrationRequest(action,payload).then(function(response){if(response.ok===false)throw new Error('연결을 확인하지 못했습니다. 신청 정보를 다시 확인해주세요.');return response.json();}),
+      registrationRequest(action,payload,skipPrepare).then(function(response){if(response.ok===false)throw new Error('연결을 확인하지 못했습니다. 신청 정보를 다시 확인해주세요.');return response.json();}),
       new Promise(function(resolve,reject){timer=setTimeout(function(){reject(new Error(payload?'저장 결과를 확인하지 못했습니다. 신청 정보 다시 확인하기로 현재 응답을 확인해주세요.':'신청 정보 조회가 지연되고 있습니다. 잠시 후 다시 확인해주세요.'));},25000);})
     ]);
   }finally{if(typeof clearTimeout==='function')clearTimeout(timer);}
@@ -575,7 +592,7 @@ async function lookupLinkedAttendance(id,epoch){
   var status=document.getElementById('attendance-link-status'),retry=document.getElementById('attendance-link-retry');
   status.textContent='신청 정보를 불러오는 중입니다. 잠시만 기다려주세요.';retry.style.display='none';
   try{
-    var data=await attendanceFetchData('getAttendanceLink&registrationId='+encodeURIComponent(id));if(epoch!==attendanceEpoch)return;
+    var data=await attendanceFetchData('getAttendanceLink&registrationId='+encodeURIComponent(id),null,true);if(epoch!==attendanceEpoch)return;
     if(!data.eligible)throw new Error(data.message||'개인 링크 조회를 사용할 수 없습니다. 행사 담당자에게 문의해주세요.');
     if(data.capability!=='attendance-link-match-v1'||data.registrationId!==id||!data.confirmationToken||!data.phoneMasked)
       throw new Error('개인 링크 정보를 확인하지 못했습니다. 행사 담당자에게 문의해주세요.');
@@ -751,31 +768,23 @@ function updateSlotBadges(counts){
 
 function clearRegistrationErrors(){
   document.querySelectorAll('#apply-form [aria-invalid="true"]').forEach(function(el){el.removeAttribute('aria-invalid');});
-  document.querySelectorAll('.registration-field-error').forEach(function(el){
-    var target=document.getElementById(el.dataset.errorFor);if(target){var refs=(target.getAttribute('aria-describedby')||'').split(' ').filter(function(id){return id&&id!==el.id;});if(refs.length)target.setAttribute('aria-describedby',refs.join(' '));else target.removeAttribute('aria-describedby');}
-    el.remove();
-  });
-  var box=document.getElementById('registration-feedback');box.hidden=true;box.textContent='';
+  document.querySelectorAll('.registration-field-error').forEach(function(el){el.remove();});
+  var box=document.getElementById('registration-feedback');if(box){box.hidden=true;box.textContent='';}
 }
 function registrationError(message,target){
-  var box=document.getElementById('registration-feedback');box.textContent=message;box.hidden=false;
+  var box=document.getElementById('registration-feedback');
+  if(box){box.textContent=message;box.hidden=false;}
   if(target){
     target.setAttribute('aria-invalid','true');
-    if(!target.id)target.id='registration-invalid-group-'+Date.now();
-    var error=document.createElement('p');error.className='registration-field-error';error.id=target.id+'-error';error.dataset.errorFor=target.id;error.textContent=message;
+    var error=document.createElement('p');error.className='registration-field-error';error.textContent=message;
     target.insertAdjacentElement('afterend',error);
-    var refs=(target.getAttribute('aria-describedby')||'').split(' ').filter(Boolean);refs.push(error.id);target.setAttribute('aria-describedby',refs.join(' '));
     if(!target.matches('input,select,textarea,button'))target.setAttribute('tabindex','-1');
-    target.focus();target.scrollIntoView({behavior:'auto',block:'center'});
-  }else{box.focus();box.scrollIntoView({behavior:'auto',block:'center'});}
-}
-function confirmedRegistration(result){
-  if(result.ok===false||result.success===false||result.error||result.result==='error'||result.status==='error')return false;
-  return result.duplicate===true||result.ok===true||result.success===true||['success','ok'].includes(String(result.result||result.status||'').toLowerCase());
+    target.focus({preventScroll:true});target.scrollIntoView({behavior:'auto',block:'center'});
+  }else if(box){box.focus({preventScroll:true});box.scrollIntoView({behavior:'auto',block:'center'});}
 }
 async function submitForm(){
   var btn=document.getElementById('submit-btn');
-  if(REGISTRATION_STATUS!=='open'||btn.disabled||btn.getAttribute('data-submitting')==='1')return;
+  if(!btn||btn.disabled||btn.getAttribute('data-submitting')==='1')return;
   clearRegistrationErrors();
   var name=document.getElementById('f-name').value.trim();
   var phone=document.getElementById('f-phone').value.trim();
@@ -786,57 +795,73 @@ async function submitForm(){
   var consent=getRadioValue('email-consent')||'미응답';
   var photoConsent=getRadioValue('photo-consent');
   var agreed=document.getElementById('f-agree').checked;
-  var requiredFields=[['f-name',name,'이름을 입력해 주세요.'],['f-phone',phone,'전화번호를 입력해 주세요.'],['f-email',email,'이메일을 입력해 주세요.'],['f-company',company,'직장 또는 소속을 입력해 주세요. 소속이 없으면 개인으로 입력해 주세요.']];
-  for(var i=0;i<requiredFields.length;i++){var field=requiredFields[i];if(!field[1]){registrationError(field[2],document.getElementById(field[0]));return;}}
+  if(!name){registrationError('이름을 입력해 주세요.',document.getElementById('f-name'));return;}
+  if(!phone){registrationError('전화번호를 입력해 주세요.',document.getElementById('f-phone'));return;}
   if(!/^0[0-9]{8,10}$/.test(phone.replace(/[^0-9]/g,''))){registrationError('전화번호를 확인해 주세요. 숫자 9~11자리로 입력해 주세요.',document.getElementById('f-phone'));return;}
+  if(!email){registrationError('이메일을 입력해 주세요.',document.getElementById('f-email'));return;}
   if(!document.getElementById('f-email').validity.valid){registrationError('이메일 형식을 확인해 주세요. 예: name@example.com',document.getElementById('f-email'));return;}
-  if(!String(cf_21).trim()){registrationError('필수 항목을 입력하거나 선택해 주세요.',document.getElementById('cf-21'));return;}if(!String(cf_24).trim()){registrationError('필수 항목을 입력하거나 선택해 주세요.',document.getElementById('cf-24'));return;}
-  if(!session){registrationError('참가할 일시를 선택해 주세요. 마감된 회차는 선택할 수 없습니다.',document.querySelector('.time-options'));return;}
-  var selectedSession=document.querySelector('input[name="session"]:checked');
-  if(!selectedSession||selectedSession.disabled){registrationError('선택한 회차가 마감되었습니다. 다른 참가 일시를 선택해 주세요.',document.querySelector('.time-options'));return;}
+  if(!company){registrationError('직장 또는 소속을 입력해 주세요. 소속이 없으면 개인으로 입력해 주세요.',document.getElementById('f-company'));return;}
+  if(!String(cf_21).trim()){registrationError("'프리미어 프로 레벨' 항목을 선택해 주세요.",document.getElementById('cf-21'));return;}if(!String(cf_22).trim()){registrationError("'다빈치 리졸브 경험' 항목을 선택해 주세요.",document.getElementById('cf-22'));return;}
+  if(!session){registrationError('참가 일시를 선택해 주세요.',document.querySelector('.time-options'));return;}
   if(!photoConsent){registrationError('사진 및 영상 촬영·활용 동의 여부를 선택해 주세요.',document.querySelector('.photo-consent-box'));return;}
   if(!agreed){registrationError('개인정보 수집 및 이용 동의 항목을 확인하고 체크해 주세요.',document.getElementById('f-agree'));return;}
-  btn.setAttribute('data-submitting','1');btn.disabled=true;btn.setAttribute('aria-busy','true');btn.textContent='접수 내용을 저장하고 있습니다…';
-  var progress=document.getElementById('registration-progress');progress.textContent='접수 중입니다. 이 화면을 닫지 말고 완료 안내를 기다려 주세요.';
-  var slowTimer=setTimeout(function(){progress.textContent='연결에 시간이 걸리고 있습니다. 접수 완료 안내가 나올 때까지 기다려 주세요.';},8000);
+  btn.setAttribute('data-submitting','1');btn.disabled=true;btn.innerHTML='<span style="opacity:.6">제출 중...</span>';
+  var progress=document.getElementById('registration-progress');
+  if(progress)progress.textContent='접수 중입니다. 이 화면을 닫지 말고 완료 안내를 기다려 주세요.';
   try{
-    var response=await registrationRequest('submit',{name:name,phone:phone,email:email,company:company,"프리미어 프로 레벨":cf_21,"다빈치 리졸브 레벨":cf_22,"강의 경력 (선택 · 강사 우대)":cf_23,"수업 관련 궁금한 점 (선택)":cf_24,session:session,emailConsent:consent,photoConsent:photoConsent,timestamp:new Date().toLocaleString('ko-KR')});
-    var result=await registrationJSON(response);
-    if(!response.ok||!confirmedRegistration(result))throw new Error(result.message||'서버에서 접수 완료 응답을 확인하지 못했습니다.');
+    var response=await registrationRequest('submit',{name:name,phone:phone,email:email,company:company,"프리미어 프로 레벨":cf_21,"다빈치 리졸브 경험":cf_22,"강의 경력 (선택 · 강사 우대)":cf_23,"수업 관련 궁금한 점 (선택)":cf_24,session:session,emailConsent:consent,photoConsent:photoConsent,timestamp:new Date().toLocaleString('ko-KR')});
+    var result;
+    try{result=await response.json();}catch(_){throw new Error('서버 응답을 확인하지 못했습니다.');}
+    if(!response.ok||result.result==='error'){throw new Error(result.message||'신청을 저장하지 못했습니다.');}
     if(result.duplicate){
       var successBox=document.getElementById('msg-success');
       var successTitle=successBox.querySelector('h3');
       var successMessage=successBox.querySelector('p');
-      if(successTitle)successTitle.textContent='이미 신청되어 있습니다.';
-      if(successMessage)successMessage.textContent=result.message||'같은 일정의 기존 신청 한 건을 유지했습니다.';
+      if(successTitle){successTitle.textContent='이미 신청되어 있습니다.';}
+      if(successMessage){successMessage.textContent=result.message||'같은 일정의 기존 신청 한 건을 유지했습니다.';}
     }
     document.getElementById('form-body').style.display='none';
-    var success=document.getElementById('msg-success');success.classList.add('show');success.setAttribute('tabindex','-1');success.focus();success.scrollIntoView({behavior:'auto',block:'start'});
+    var done=document.getElementById('msg-success');done.classList.add('show');done.scrollIntoView({behavior:'auto',block:'start'});
+    var cta=document.getElementById('mobile-cta');if(cta)cta.style.display='none';
   }catch(e){
-    var detail=e&&e.message?e.message:'네트워크 연결을 확인해 주세요.';
+    var detail=e&&e.name==='AbortError'?'연결 시간이 초과되었습니다.':(e&&e.message?e.message:'네트워크 연결을 확인해 주세요.');
     if(typeof navigator!=='undefined'&&navigator.onLine===false)detail='인터넷 연결이 끊겨 있습니다. Wi-Fi 또는 모바일 데이터를 확인해 주세요.';
-    registrationError(detail+' 접수 완료 여부를 확인하지 못했습니다. 입력 내용은 유지됩니다. 중복 신청이 걱정되면 행사 담당자에게 이름과 연락처로 접수 여부를 먼저 확인해 주세요.');
+    registrationError(detail+' 접수 완료 여부를 확인하지 못했습니다. 입력 내용은 유지됩니다. 중복 신청이 걱정되면 카카오톡으로 접수 여부를 먼저 확인해 주세요.');
+    btn.removeAttribute('data-submitting');restoreButton('submit-btn');
   }finally{
-    clearTimeout(slowTimer);progress.textContent='';btn.removeAttribute('data-submitting');btn.removeAttribute('aria-busy');restoreButton('submit-btn');
+    if(progress)progress.textContent='';
+  }
+}
+
+function setupPageExtras(){
+  var ua=navigator.userAgent||'';
+  if(['KAKAOTALK','Instagram','FBAN','FBAV','NAVER(inapp','Line/'].some(function(key){return ua.indexOf(key)>-1;})){var hint=document.getElementById('inapp-hint');if(hint)hint.classList.add('show');}
+  if(LEVEL_HINT){
+    var select=document.getElementById(LEVEL_HINT.id),levelHint=document.getElementById('level-hint');
+    if(select&&levelHint){var sync=function(){levelHint.classList.toggle('show',LEVEL_HINT.values.indexOf(select.value)>-1);};select.addEventListener('change',sync);sync();}
+  }
+  var cta=document.getElementById('mobile-cta'),form=document.getElementById('registration');
+  if(!cta)return;
+  if(isAttendanceMode()||REGISTRATION_STATUS!=='open'){cta.style.display='none';return;}
+  document.body.classList.add('has-cta');
+  if(form&&'IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){entries.forEach(function(entry){cta.classList.toggle('hide',entry.isIntersecting);});},{rootMargin:'0px 0px -30% 0px'}).observe(form);
   }
 }
 
 function shake(){var f=document.getElementById('apply-panel');f.style.transition='transform .08s';f.style.transform='translateX(-6px)';setTimeout(function(){f.style.transform='translateX(5px)';},80);setTimeout(function(){f.style.transform='translateX(-4px)';},160);setTimeout(function(){f.style.transform='translateX(0)';},240);}
 
-function initializeRegistrationPage(){
-  document.querySelectorAll('#apply-form .field').forEach(function(field){var label=field.querySelector('label'),input=field.querySelector('input[id],select[id],textarea[id]');if(label&&input&&!label.getAttribute('for'))label.setAttribute('for',input.id);});
-  if(isAttendanceMode()){openAttendanceMode();return;}
+document.addEventListener('DOMContentLoaded',function(){
+  setupPageExtras();
+  if(isAttendanceMode()){var kakao=document.getElementById('kakao-contact');if(kakao)kakao.style.display='none';openAttendanceMode();return;}
   if(REGISTRATION_STATUS!=='open'){applyRegistrationState();}
   else{loadSlots();}
   var btn=document.getElementById('submit-btn');
-  if(btn&&!btn.disabled&&btn.getAttribute('data-registration-bound')!=='1'){
-    btn.setAttribute('data-registration-bound','1');
+  if(btn&&!btn.disabled){
     btn.addEventListener('click',function(e){e.preventDefault();submitForm();});
   }
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initializeRegistrationPage);
-else initializeRegistrationPage();
+});
 </script>
-<!-- EDITOR_DATA:{"courseLevel":"","editPageLevel":"","colorPageLevel":"","curriculumEnabled":true,"curriculumTitle":"커리큘럼 · 수업 진행내용","curriculumText":"","courseAudience":"","preparationEnabled":true,"preparationTitle":"수업내용 안내 및 준비물","preparationText":"본 교육은 다빈치 리졸브를 처음 접하시는 분들을 대상으로 구성된 입문 과정 입니다.\n\n편집 & 컬러페이지의 기본적인 기능과 사용 방법을 중심으로 진행되므로, 다빈치 리졸브 사용 경험이 있으신 분들께는 \n교육 내용이 다소 기초적으로 느껴질 수 있습니다. 교육 신청에 참고 부탁드립니다.","publishTarget":"davinci","registrationSheetId":"501786118","registrationSheetName":"테스트시트","scriptUrl":"https://script.google.com/macros/s/AKfycbxUFVzIzNOsfFOM6wbZ2LeJgg7g87XltvKshyX7Iu6jBzcuJe5kZfJLRvoLkSXAQIuN/exec","bgImage":"https://images.blackmagicdesign.com/images/products/davinciresolve/overview/onesolution/carousel/edit.jpg?_v=1776043037","bgOpacity":85,"bgSize":180,"bgPosX":50,"bgPosY":0,"registrationStatus":"open","closed":false,"scheduledMsg":"신청 접수 시작 전입니다. 오픈까지 잠시만 기다려주세요.","closedMsg":"성원에 힘입어 마감되었습니다. 감사합니다! 🙏","maxPerSlot":1000,"tagColor":"#f39200","tagSize":13,"subColor":"#f39200","eyebrowColor":"#ff9b0f","eyebrowSize":21,"titleColor":"#f5f4f2","titleSize":96,"titleModelsColor":"#ffffff","titleModelsSize":96,"titleSubSize":17,"metaLabelColor":"rgba(255,255,255,0.45)","metaLabelSize":12,"metaValueColor":"#ffffff","metaValueSize":15,"metaSmallColor":"rgba(255,255,255,0.4)","metaSmallSize":12,"descColor":"#ffffff","descSize":16,"footerColor":"rgba(255,255,255,0.4)","footerSize":15,"formTitleSize":25,"formTitleColor":"#ffffff","formSubtitleSize":14,"formSubtitleColor":"#ffffff","fieldLabelSize":14,"fieldLabelColor":"#ffffff","fieldInputSize":14,"fieldInputColor":"#ffffff","noticeSize":14,"noticeColor":"rgba(255,255,255,0.7)","agreeLabelSize":15,"agreeLabelColor":"#c9c9c9","benefitTitleSize":12,"benefitTitleColor":"#f39200","benefitNameSize":15,"benefitNameColor":"#f5f4f2","benefitSubSize":13,"benefitSubColor":"#888785","sessionTitleSize":15,"sessionTitleColor":"#f5f4f2","sessionSubSize":12,"sessionSubColor":"#888785","tabTextSize":14,"tabTextColor":"#f5f4f2","consentTextSize":14,"consentTextColor":"#888785","photoConsentDescSize":13,"photoConsentDescColor":"#b8b7b4","buttonTextSize":15,"buttonTextColor":"#0c0c0d","submitNoteSize":14,"submitNoteColor":"#444342","tag":"편집 소프트웨어 전환을 위한 무료 세미나","eyebrow":"Blackmagic Design","titleMain":"DaVinci\nResolve 21.1\n편집·컬러 교육","titleModels":"","titleSub":" 영상 편집 교육을 진행하고 계신 강사 및 교육기관 관계자분들께는 참가자 선정 시 우선순위가 부여될 수 있습니다.","desc":"","metaRows":[{"id":1,"label":"일시","type":"text","main":"2026년 10월 23일 (금)","smalls":[],"accent":false},{"id":2,"label":"시간","type":"text","main":"오전 11:00 — 오후 17:00","smalls":["총 6시간 (점심시간 1시간 포함)"],"accent":false},{"id":3,"label":"장소","type":"text","main":"하이픽셀플러스 세미나실","smalls":["경기도 안양시 동안구 벌말로 126 평촌 오비즈타워 3층 302호","🚗 오비즈타워 빌딩 주차 3층 가능"],"accent":false},{"id":"standard-equipment","label":"시연 장비","type":"text","main":"미정","smalls":[],"accent":false},{"id":4,"label":"참가비","type":"text","main":"무료","smalls":[],"accent":true},{"id":5,"label":"정원","type":"text","main":"12명 한정","smalls":[],"accent":false}],"footerContact":"hipixelplus@naver.com / 031-450-3515","formTitle":"참가 신청하기","formSubtitle":"프리미어 프로 사용 경험이 있는 분들을 위한 세미나입니다.\n아래 준비물과 사전 설치 안내를 꼭 확인해 주세요.","noticeItems":["실습을 위해 DaVinci Resolve 21.1을 미리 설치해 주세요.","개인 노트북과 이어폰을 지참해 주세요. ","다빈치 리졸브 Studio 버전이 없으신 경우, \n무료 버전을 설치하셔도 참여하실 수 있습니다.","당일 취소·노쇼 시 향후 세미나 참여에 제한이 있을 수 있습니다.","예약 취소가 필요하신 경우, '예약 취소' 버튼을 눌러 간편하게 진행해 주세요.","점심은 제공되지 않습니다."],"benefits":[],"sessions":[{"id":1,"label":"10월 23일 (금) ","time":"오전 11:00 – 오후 17:00\n","storageValue":"10월 23일 (금) 11:00–17:00","legacyKeys":["10월 23일 (금) 10:00–16:00","10월 23일 (금) 1:00–16:00","10월 23일 (금) 11:00–16:00","10월 23일 (금) 11:00–1:00"]}],"fixedFields":[{"id":"name","label":"이름","placeholder":"홍길동"},{"id":"phone","label":"전화번호","placeholder":"010-0000-0000"},{"id":"email","label":"이메일","placeholder":"이메일 주소"},{"id":"company","label":"직장 또는 소속","placeholder":"직장 또는 소속"}],"customFields":[{"id":21,"type":"select","label":"프리미어 프로 레벨","placeholder":"해당되는 숙련도 수준을 선택해주세요.","required":true,"options":["중급 (다양한 기능 활용 가능)","고급 (심화 기능 및 강의 가능)"]},{"id":22,"type":"select","label":"다빈치 리졸브 레벨","placeholder":"해당되는 숙련도 수준을 선택해주세요.","required":false,"options":["전혀 없음","초급"]},{"id":23,"type":"textarea","label":"강의 경력 (선택 · 강사 우대)","placeholder":"예) 클래스101 프리미어 프로 강의 2년, 학원 출강 경험 등 간단히 적어주세요.","required":false,"options":[]},{"id":24,"type":"textarea","label":"수업 관련 궁금한 점 (필수)","placeholder":"사전에 궁금하신 점이 있으시면 자유롭게 적어주세요.","required":true,"options":[],"dataKey":"수업 관련 궁금한 점 (선택)"}],"photoConsentTitle":"사진 및 영상 촬영·활용 동의","photoConsentText":"본 행사는 사진 및 영상 촬영이 진행되며, 촬영된 자료는 Blackmagic Design의 행사 홍보 및 마케팅 목적으로 공식 홈페이지, SNS(Instagram, Facebook 등) 및 기타 홍보자료에 활용될 수 있습니다.","agreeText":"원활한 운영을 위해 당일 취소 또는 노쇼의 경우, 향후 세미나 및 교육프로그램 참여에 제한이 있을 수 있습니다. ","successTitle":"신청이 완료되었습니다","successMsg":"신청해 주셔서 감사합니다.\n10월 14일부터 입력하신 연락처로 \n개별 안내드릴 예정입니다.","attendanceTitle":"참석 여부 확정","attendanceText":"알림톡으로 안내를 받으신 분은 이름과 전화번호로 신청 내역을 찾아주세요. 본인 정보가 맞는지 확인한 후 참석 여부를 선택할 수 있습니다.","attendanceSuccessText":"참석 여부가 정상적으로 저장되었습니다. 응답해 주셔서 감사합니다.","attendanceContactText":"궁금한 점이 있으시면 카카오톡 플러스친구로 문의해주세요.","attendanceContactUrl":"http://pf.kakao.com/_wuWAn","kakaoContactText":"세미나에 대해 궁금한 점이 있으시다면 카카오톡 플러스친구로 문의해 주세요.","kakaoContactLabel":"카카오톡으로 문의하기","kakaoContactUrl":"http://pf.kakao.com/_wuWAn/chat","sessionNotice":"※ 좌석이 한정되어 있어 신청만으로 참석이 확정되지는 않습니다. \n선정되신 분께 개별 안내드립니다.","publishPath":"premiere/index.html","elementStyles":{"meta.3.small.0":{"color":"#f39200","fontWeight":"700","fontSize":15},"meta.3.small.1":{"color":"#ffffff","fontSize":15},"session.1.time":{"color":"#ffffff","fontSize":15,"mobileFontSize":11},"meta.2.small.0":{"fontSize":15,"color":"#f5f4f2"},"agreeText":{"fontSize":14,"mobileFontSize":12},"ui.privacyHeading":{"fontSize":14,"mobileFontSize":13},"formSubtitle":{"color":"#ffffff","fontWeight":"400","fontSize":15,"mobileFontSize":13},"desc":{"fontWeight":"400","textAlign":"left","fontSize":14,"mobileFontSize":11},"tag":{"fontSize":15},"meta.1.label":{"fontSize":14,"color":"#f5f4f2"},"meta.2.label":{"fontSize":14,"color":"#f5f4f2"},"meta.3.label":{"fontSize":14,"color":"#ffffff"},"meta.21.label":{"fontSize":14,"color":"#ffffff"},"meta.4.label":{"fontSize":14,"color":"#ffffff"},"meta.5.label":{"fontSize":14,"color":"#ffffff"},"ui.footerBrand":{"mobileFontSize":12},"footerContact":{"mobileFontSize":13},"session.1.label":{"mobileFontSize":14},"ui.emailYes":{"mobileFontSize":13},"ui.emailNo":{"mobileFontSize":13},"ui.photoYes":{"mobileFontSize":13},"ui.photoNo":{"mobileFontSize":13},"custom.23.placeholder":{"mobileFontSize":13},"custom.24.placeholder":{"mobileFontSize":13},"ui.cancelTab":{"color":"#f39200","fontWeight":"700"},"sessionNotice":{"mobileFontSize":11},"notice.1":{"color":"#ffffff"},"notice.2":{"color":"#ffffff"},"notice.3":{"color":"#ffffff"},"notice.4":{"color":"#ffffff","fontWeight":"400"},"notice.5":{"color":"#ffffff"},"notice.0":{"color":"#ffffff"},"successMsg":{"color":"#f39200"},"attendanceContactText":{"color":"#ffffff"},"ui.noticeHeading":{"color":"#ffba24"},"preparationText":{"fontWeight":"400","fontSize":17},"meta.3.main":{"fontSize":16,"color":"#f39200"}},"plainTextKeys":{"meta.1.main":true,"meta.2.main":true,"meta.2.small.0":true,"meta.3.main":true,"meta.3.small.0":true,"meta.3.small.1":true,"meta.21.main":true,"session.1.label":true,"session.1.time":true,"formSubtitle":true,"formTitle":true,"titleSub":true,"titleModels":true,"titleMain":true,"tag":true,"desc":true,"ui.footerBrand":true,"sessionNotice":true,"meta.5.main":true,"notice.1":true,"notice.2":true,"notice.5":true,"kakaoContactText":true,"successMsg":true,"preparationText":true,"preparationTitle":true,"curriculumTitle":true,"editPageLevel":true},"uiText":{"footerBrand":"\nBlackmagic Design 공식 총판 · 하이픽셀플러스"}} -->
+<!-- EDITOR_DATA:{"publishTarget":"davinci","registrationSheetId":"501786118","registrationSheetName":"테스트시트","scriptUrl":"https://script.google.com/macros/s/AKfycbxUFVzIzNOsfFOM6wbZ2LeJgg7g87XltvKshyX7Iu6jBzcuJe5kZfJLRvoLkSXAQIuN/exec","bgImage":"https://images.blackmagicdesign.com/images/products/davinciresolve/overview/onesolution/carousel/edit.jpg?_v=1776043037","bgOpacity":24,"bgSize":180,"bgPosX":50,"bgPosY":0,"registrationStatus":"open","closed":false,"scheduledMsg":"신청 접수 시작 전입니다. 오픈까지 잠시만 기다려주세요.","closedMsg":"성원에 힘입어 마감되었습니다. 감사합니다! 🙏","maxPerSlot":1000,"tagColor":"#f39200","tagSize":13,"subColor":"#f39200","eyebrowColor":"#ff9b0f","eyebrowSize":21,"titleColor":"#f5f4f2","titleSize":96,"titleModelsColor":"#ffffff","titleModelsSize":96,"titleSubSize":17,"metaLabelColor":"rgba(255,255,255,0.45)","metaLabelSize":12,"metaValueColor":"#ffffff","metaValueSize":15,"metaSmallColor":"rgba(255,255,255,0.4)","metaSmallSize":12,"descColor":"#ffffff","descSize":16,"footerColor":"rgba(255,255,255,0.4)","footerSize":15,"formTitleSize":25,"formTitleColor":"#ffffff","formSubtitleSize":14,"formSubtitleColor":"#ffffff","fieldLabelSize":14,"fieldLabelColor":"#ffffff","fieldInputSize":14,"fieldInputColor":"#ffffff","noticeSize":14,"noticeColor":"rgba(255,255,255,0.7)","agreeLabelSize":15,"agreeLabelColor":"#c9c9c9","benefitTitleSize":12,"benefitTitleColor":"#f39200","benefitNameSize":15,"benefitNameColor":"#f5f4f2","benefitSubSize":13,"benefitSubColor":"#888785","sessionTitleSize":15,"sessionTitleColor":"#f5f4f2","sessionSubSize":12,"sessionSubColor":"#888785","tabTextSize":14,"tabTextColor":"#f5f4f2","consentTextSize":14,"consentTextColor":"#888785","photoConsentDescSize":13,"photoConsentDescColor":"#b8b7b4","buttonTextSize":15,"buttonTextColor":"#0c0c0d","submitNoteSize":14,"submitNoteColor":"#444342","tag":"편집 소프트웨어 전환을 위한 무료 세미나","eyebrow":"Blackmagic Design","titleMain":"DaVinci\nResolve 21.1\n편집·컬러 교육","titleModels":"","titleSub":" 영상 편집 교육을 진행하고 계신 강사 및 교육기관 관계자분들께는 참가자 선정 시 우선순위가 부여될 수 있습니다.","desc":"","metaRows":[{"id":1,"label":"일시","type":"text","main":"2026년 10월 23일 (금)","smalls":[],"accent":false},{"id":2,"label":"시간","type":"text","main":"오전 11:00 — 오후 17:00","smalls":["총 6시간 (점심시간 1시간 포함)"],"accent":false},{"id":3,"label":"장소","type":"text","main":"하이픽셀플러스 세미나실","smalls":["경기도 안양시 동안구 벌말로 126 평촌 오비즈타워 3층 302호","🚗 오비즈타워 빌딩 주차 3층 가능"],"accent":false},{"id":"standard-equipment","label":"시연 장비","type":"text","main":"미정","smalls":[],"accent":false},{"id":4,"label":"참가비","type":"text","main":"무료","smalls":[],"accent":true},{"id":5,"label":"정원","type":"text","main":"12명 한정","smalls":[],"accent":false}],"footerContact":"hipixelplus@naver.com / 031-450-3515","formTitle":"참가 신청하기","formSubtitle":"프리미어 프로 사용 경험이 있는 분들을 위한 세미나입니다.\n아래 준비물과 사전 설치 안내를 꼭 확인해 주세요.","noticeItems":["DaVinci Resolve 21.1을 미리 설치해 주세요. Studio 버전이 없으신 경우 무료 버전으로 참여하실 수 있습니다.","개인 노트북과 이어폰을 지참해 주세요.","점심은 제공되지 않습니다. (점심시간 1시간 포함)","당일 취소·노쇼 시 향후 세미나 참여가 제한될 수 있습니다. 취소는 하단 '신청 취소' 탭에서 가능합니다."],"benefits":[],"sessions":[{"id":1,"label":"10월 23일 (금) ","time":"오전 11:00 – 오후 17:00\n","storageValue":"10월 23일 (금) 11:00–17:00","legacyKeys":["10월 23일 (금) 10:00–16:00","10월 23일 (금) 1:00–16:00","10월 23일 (금) 11:00–16:00","10월 23일 (금) 11:00–1:00"]}],"fixedFields":[{"id":"name","label":"이름","placeholder":"홍길동"},{"id":"phone","label":"전화번호","placeholder":"010-0000-0000"},{"id":"email","label":"이메일","placeholder":"이메일 주소"},{"id":"company","label":"직장 또는 소속","placeholder":"직장 또는 소속"}],"customFields":[{"id":21,"type":"select","label":"프리미어 프로 레벨","placeholder":"해당되는 숙련도 수준을 선택해주세요.","required":true,"options":["중급 (다양한 기능 활용 가능)","고급 (심화 기능 및 강의 가능)"]},{"id":22,"type":"select","label":"다빈치 리졸브 경험","placeholder":"해당하는 항목을 선택해 주세요.","required":true,"options":["처음 사용 (설치 전 또는 설치만 함)","컷 편집 경험 있음","컬러 노드·Fusion 사용 경험 있음","실무에서 사용 중"]},{"id":23,"type":"textarea","label":"강의 경력 (선택 · 강사 우대)","placeholder":"예) 클래스101 프리미어 프로 강의 2년, 학원 출강 경험 등 간단히 적어주세요.","required":false,"options":[]},{"id":24,"type":"textarea","label":"수업 관련 궁금한 점 (선택)","placeholder":"궁금하신 점이 있으면 자유롭게 적어 주세요.","required":false,"options":[],"dataKey":"수업 관련 궁금한 점 (선택)"}],"photoConsentTitle":"사진 및 영상 촬영·활용 동의","photoConsentText":"본 행사는 사진 및 영상 촬영이 진행되며, 촬영된 자료는 Blackmagic Design의 행사 홍보 및 마케팅 목적으로 공식 홈페이지, SNS(Instagram, Facebook 등) 및 기타 홍보자료에 활용될 수 있습니다.","agreeText":"원활한 운영을 위해 당일 취소 또는 노쇼의 경우, 향후 세미나 및 교육프로그램 참여에 제한이 있을 수 있습니다. ","successTitle":"신청이 완료되었습니다","successMsg":"신청해 주셔서 감사합니다.\n10월 14일부터 입력하신 연락처로 \n개별 안내드릴 예정입니다.","attendanceTitle":"참석 여부 확정","attendanceText":"알림톡으로 안내를 받으신 분은 이름과 전화번호로 신청 내역을 찾아주세요. 본인 정보가 맞는지 확인한 후 참석 여부를 선택할 수 있습니다.","attendanceSuccessText":"참석 여부가 정상적으로 저장되었습니다. 응답해 주셔서 감사합니다.","attendanceContactText":"궁금한 점이 있으시면 카카오톡 플러스친구로 문의해주세요.","attendanceContactUrl":"http://pf.kakao.com/_wuWAn","kakaoContactText":"세미나에 대해 궁금한 점이 있으시다면 카카오톡 플러스친구로 문의해 주세요.","kakaoContactLabel":"카카오톡으로 문의하기","kakaoContactUrl":"http://pf.kakao.com/_wuWAn/chat","heroRows":[{"id":"h1","label":"대상","value":"프리미어 경력자 · 다빈치 입문"},{"id":"h2","label":"구성","value":"편집 중심 · 컬러 기초"}],"courseAudience":"프리미어 프로 사용자를 위한 다빈치 리졸브 입문 과정입니다.","fitHeading":"수강 대상","fitYesTitle":"추천 대상","fitYesItems":[{"id":"y1","text":"프리미어 프로 편집 경험이 있고, 다빈치 리졸브는 처음 사용하시는 분"},{"id":"y2","text":"다빈치 리졸브를 설치했지만 아직 활용하지 못하고 계신 분"},{"id":"y3","text":"편집 프로그램 전환을 검토 중이신 분"}],"fitNoTitle":"내용이 기초적일 수 있는 분","fitNoItems":[{"id":"n1","text":"다빈치 리졸브로 실무 편집을 하고 계신 분"},{"id":"n2","text":"컬러 페이지의 노드, 파워 윈도우, 퀄리파이어를 사용해 보신 분"}],"fitNote":"신청서에 해당 경험을 선택해 주시면 심화 과정 개설 시 우선 안내해 드립니다.","outcomesTitle":"교육 내용","outcomes":[{"id":"o1","text":"프리미어 프로 단축키 설정으로 다빈치 리졸브 컷 편집","tag":""},{"id":"o2","text":"트림 편집 및 QWERT 단축키 활용","tag":""},{"id":"o3","text":"타이틀·그래픽 삽입, 음악에 맞춘 편집","tag":""},{"id":"o4","text":"쇼츠(9:16) 제작 및 유튜브용 내보내기","tag":""},{"id":"o5","text":"컬러 페이지 기본 보정","tag":"기초"},{"id":"o6","text":"다빈치 리졸브 21 AI 기능 소개","tag":"시연"},{"id":"o7","text":"AI(Claude) 연동을 통한 리졸브 반복 작업 자동화","tag":"시연"}],"selectionNotice":"신청만으로 참석이 확정되지 않습니다.\n정원 12명으로, 신청 내용 검토 후 선정되신 분께 개별 연락드립니다.","levelHintFieldId":"22","levelHintValues":["컬러 노드·Fusion 사용 경험 있음","실무에서 사용 중"],"levelHintText":"본 과정은 입문자 기준으로 진행되어 내용이 기초적일 수 있습니다. 신청은 가능하며, 심화 과정 개설 시 우선 안내해 드립니다.","stickyCta":true,"inappHint":true,"courseLevel":"","editPageLevel":"입문","colorPageLevel":"기초","curriculumEnabled":true,"curriculumTitle":"커리큘럼 · 수업 진행내용","curriculumText":"프리미어 프로 단축키 설정으로 다빈치 리졸브 컷 편집\n트림 편집 및 QWERT 단축키 활용\n타이틀·그래픽 삽입, 음악에 맞춘 편집\n쇼츠(9:16) 제작 및 유튜브용 내보내기\n컬러 페이지 기본 보정\n다빈치 리졸브 21 AI 기능 소개 (시연)\nAI(Claude) 연동을 통한 리졸브 반복 작업 자동화 (시연)","preparationEnabled":true,"preparationTitle":"수업내용 안내 및 준비물","preparationText":"본 교육은 다빈치 리졸브를 처음 접하시는 분들을 대상으로 구성된 입문 과정 입니다.\n\n편집 & 컬러페이지의 기본적인 기능과 사용 방법을 중심으로 진행되므로, 다빈치 리졸브 사용 경험이 있으신 분들께는 \n교육 내용이 다소 기초적으로 느껴질 수 있습니다. 교육 신청에 참고 부탁드립니다.","sessionNotice":"※ 좌석이 한정되어 있어 신청만으로 참석이 확정되지는 않습니다. \n선정되신 분께 개별 안내드립니다.","publishPath":"premiere/index.html","elementStyles":{"meta.3.small.0":{"color":"#f39200","fontWeight":"700","fontSize":15},"meta.3.small.1":{"color":"#ffffff","fontSize":15},"session.1.time":{"color":"#ffffff","fontSize":15,"mobileFontSize":11},"meta.2.small.0":{"fontSize":15,"color":"#f5f4f2"},"agreeText":{"fontSize":14,"mobileFontSize":12},"ui.privacyHeading":{"fontSize":14,"mobileFontSize":13},"formSubtitle":{"color":"#ffffff","fontWeight":"400","fontSize":15,"mobileFontSize":13},"desc":{"fontWeight":"400","textAlign":"left","fontSize":14,"mobileFontSize":11},"tag":{"fontSize":15},"meta.1.label":{"fontSize":14,"color":"#f5f4f2"},"meta.2.label":{"fontSize":14,"color":"#f5f4f2"},"meta.3.label":{"fontSize":14,"color":"#ffffff"},"meta.21.label":{"fontSize":14,"color":"#ffffff"},"meta.4.label":{"fontSize":14,"color":"#ffffff"},"meta.5.label":{"fontSize":14,"color":"#ffffff"},"ui.footerBrand":{"mobileFontSize":12},"footerContact":{"mobileFontSize":13},"session.1.label":{"mobileFontSize":14},"ui.emailYes":{"mobileFontSize":13},"ui.emailNo":{"mobileFontSize":13},"ui.photoYes":{"mobileFontSize":13},"ui.photoNo":{"mobileFontSize":13},"custom.23.placeholder":{"mobileFontSize":13},"custom.24.placeholder":{"mobileFontSize":13},"ui.cancelTab":{"color":"#f39200","fontWeight":"700"},"sessionNotice":{"mobileFontSize":11},"notice.1":{"color":"#ffffff"},"notice.2":{"color":"#ffffff"},"notice.3":{"color":"#ffffff"},"notice.4":{"color":"#ffffff","fontWeight":"400"},"notice.5":{"color":"#ffffff"},"notice.0":{"color":"#ffffff"},"successMsg":{"color":"#f39200"},"attendanceContactText":{"color":"#ffffff"},"ui.noticeHeading":{"color":"#ffba24"},"preparationText":{"fontWeight":"400","fontSize":17},"meta.3.main":{"fontSize":16,"color":"#f39200"},"titleSub":{"color":"#c9c7c3","fontSize":14}},"plainTextKeys":{"meta.1.main":true,"meta.2.main":true,"meta.2.small.0":true,"meta.3.main":true,"meta.3.small.0":true,"meta.3.small.1":true,"meta.21.main":true,"session.1.label":true,"session.1.time":true,"formSubtitle":true,"formTitle":true,"titleSub":true,"titleModels":true,"titleMain":true,"tag":true,"desc":true,"ui.footerBrand":true,"sessionNotice":true,"meta.5.main":true,"notice.1":true,"notice.2":true,"notice.5":true,"kakaoContactText":true,"successMsg":true,"preparationText":true,"preparationTitle":true,"curriculumTitle":true,"editPageLevel":true},"uiText":{"footerBrand":"\nBlackmagic Design 공식 총판 · 하이픽셀플러스"}} -->
 </body>
 </html>
